@@ -25,7 +25,9 @@ while True:
     print("1. View tasks")
     print("2. Add a task")
     print("3. Mark a task completed")
-    print("4. Exit")
+    print("4. Unmark a completed task")
+    print("5. Delete a task")
+    print("6. Exit")
 
     choice = input("Choose an option: ")
 
@@ -71,8 +73,43 @@ while True:
             print("Invalid task number.")
 
     elif choice == "4":
+        print("\nYour Task List:")
+
+        for number, task in enumerate(tasks, start=1):
+            print(f"{number}. {task['name']}")
+
+        task_number = int(input("Enter the task number to unmark: "))
+
+        if 1 <= task_number <= len(tasks):
+            tasks[task_number - 1]["completed"] = False
+
+            with open("Tasks.txt", "w") as file:
+                json.dump(tasks, file, indent=4)
+
+            print("Task marked as incomplete!")
+        else:
+            print("Invalid task number.")
+
+    elif choice == "5":
+        print("\nYour Task List:")
+
+        for number, task in enumerate(tasks, start=1):
+            print(f"{number}. {task['name']}")
+
+        task_number = int(input("Enter the number of the task to delete: "))
+
+        if 1 <= task_number <= len(tasks):
+            deleted_task = tasks.pop(task_number - 1)
+
+            with open("Tasks.txt", "w") as file:
+                json.dump(tasks, file, indent=4)
+            print(f"Task '{deleted_task['name']}' has been deleted!")
+        else:
+            print("Invalid task number.")
+
+    elif choice == "6":
         print("Thanks for using Personal Task Tracker!")
         break
 
     else:
-        print("Invalid choice. Please enter 1, 2, or 3, or 4.")
+        print("Invalid choice. Please enter a number from 1 to 6.")
